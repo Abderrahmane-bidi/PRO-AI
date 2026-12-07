@@ -29,18 +29,23 @@ export default {
 
     const input = [...safeHistory, { role: "user", content: message }];
     try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 25000);
       const upstream = await fetch("https://api.openai.com/v1/responses", {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${env.OPENAI_API_KEY}`,
           "Content-Type": "application/json"
         },
+        signal: controller.signal,
         body: JSON.stringify({
           model: env.OPENAI_MODEL || "gpt-6.2-astra",
           instructions: "أنت PRO AI، مساعد تعليمي وكتابي مفيد. أجب بلغة المستخدم، وكن واضحاً ومختصراً، ولا تدّع معرفة ما لا تعرفه.",
-          input
+          input,
+          max_output_tokens: 700
         })
       });
+      clearTimeout(timeout);
       const result = await upstream.json();
       if (!upstream.ok) return json({ error: "خدمة الذكاء الاصطناعي رفضت الطلب. تحقق من إعداد الخادم وحالة الخدمة." }, 502);
       const reply = (result.output || [])
