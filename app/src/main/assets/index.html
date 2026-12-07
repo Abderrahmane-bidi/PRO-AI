@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#081326">
+<title>PRO AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081326;color:#eef5ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:22px 20px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1b3150}
+.logo{font-size:25px;font-weight:800;letter-spacing:.5px;color:#59a6ff}.logo span{color:#fff}
+.tag{font-size:11px;color:#8db8e9;border:1px solid #24456d;border-radius:20px;padding:6px 10px}
+main{padding:22px 18px 110px;max-width:700px;margin:auto}.hero{padding:22px 18px;border-radius:22px;background:linear-gradient(140deg,#123568,#10213d 65%,#101b31);border:1px solid #244b7b}
+h1{font-size:27px;margin:0 0 8px}.hero p{color:#bdd2ed;line-height:1.7;margin:0}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.tile{padding:15px;border:1px solid #1d3555;border-radius:16px;background:#0e1d33}.tile b{display:block;margin-bottom:5px}.tile small{color:#91a9c7}
+.chatTitle{font-size:17px;margin:22px 0 12px}.messages{display:flex;flex-direction:column;gap:10px}.msg{padding:13px 15px;border-radius:16px;line-height:1.6;max-width:90%;white-space:pre-wrap}.bot{background:#142844;border:1px solid #23466f;align-self:flex-start}.user{background:#1766c5;align-self:flex-end}
+.composer{position:fixed;bottom:0;left:0;right:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#081326;border-top:1px solid #1b3150;display:flex;gap:8px}.composer input{min-width:0;flex:1;background:#10213a;border:1px solid #294568;border-radius:14px;padding:14px;color:white;font:inherit;outline:none}.composer button{border:0;border-radius:14px;background:#2585f5;color:white;padding:0 19px;font-weight:700;font:inherit}
+.note{font-size:11px;color:#8098b8;text-align:center;margin-top:18px}
+</style></head>
+<body>
+<header><div class="logo">PRO <span>AI</span></div><div class="tag">مساعدك الذكي</div></header>
+<main>
+<section class="hero"><h1>مرحباً بك في PRO AI 👋</h1><p>مساحة واحدة للأفكار والتعلّم والكتابة. اكتب سؤالك لبدء محادثة تجريبية.</p></section>
+<section class="quick">
+<div class="tile"><b>✍️ مساعد الكتابة</b><small>أفكار ورسائل ونصوص</small></div>
+<div class="tile"><b>📚 الدراسة</b><small>شرح وتبسيط الدروس</small></div>
+<div class="tile"><b>🌐 الترجمة</b><small>مساعدة في فهم اللغات</small></div>
+<div class="tile"><b>📝 التلخيص</b><small>استخراج الأفكار الرئيسية</small></div>
+</section>
+<div class="chatTitle">المحادثة</div>
+<div id="messages" class="messages"><div class="msg bot">أهلاً! أنا PRO AI. هذه نسخة أولية للواجهة؛ لم يتم ربط محرك ذكاء اصطناعي مباشر بعد.</div></div>
+<p class="note">PRO AI 1.0 • نسخة تجريبية أولية</p>
+</main>
+<form class="composer" id="form"><input id="prompt" autocomplete="off" placeholder="اكتب رسالتك هنا..." aria-label="رسالتك"><button type="submit">إرسال</button></form>
+<script>
+const form=document.getElementById('form'),input=document.getElementById('prompt'),messages=document.getElementById('messages');
+form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;add(value,'user');input.value='';setTimeout(()=>add('وصلت رسالتك! واجهة المحادثة تعمل. في الخطوة القادمة سنربط PRO AI بخدمة ذكاء اصطناعي آمنة عبر خادم، دون وضع مفاتيح API داخل التطبيق.','bot'),350)});
+function add(text,kind){const el=document.createElement('div');el.className='msg '+kind;el.textContent=text;messages.appendChild(el);window.scrollTo(0,document.body.scrollHeight)}
+</script></body></html>
