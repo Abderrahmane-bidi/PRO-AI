@@ -1,17 +1,20 @@
 # PRO AI secure backend
 
-This Cloudflare Worker is the server-side bridge for the Android app. The OpenAI key is read only from the Worker secret `OPENAI_API_KEY`; never place it in the Android app, HTML, or GitHub.
+Cloudflare Worker backend for the Android app. The OpenAI key is read only from the Worker secret `OPENAI_API_KEY`; never place it in the app, HTML, or GitHub.
 
-## Deploy
-1. Create a Cloudflare Worker named `pro-ai-api`.
-2. Copy `src/index.js` into the Worker editor and deploy it.
-3. In the Worker's Settings → Variables and Secrets, add a secret named `OPENAI_API_KEY`. Do not paste the key into GitHub or the app.
-4. Optionally add a plain-text variable `OPENAI_MODEL` with a model enabled for your API project.
-5. Add a Cloudflare rate-limiting rule for this Worker before sharing it publicly; the endpoint is not an authentication system.
-6. Copy the Worker URL ending in `/chat` into `API_URL` in `app/src/main/assets/index.html`, replacing the placeholder.
-7. Push the change to `main`; GitHub Actions builds a new APK.
+## One-time setup (account owner / parent or guardian)
+1. Create a Cloudflare account and a Worker named `pro-ai-api`.
+2. In the Worker settings, add a secret named `OPENAI_API_KEY` with an API key from an OpenAI API project. Never paste the key into chat, source code, or a public repository.
+3. Optionally add a plain-text Worker variable named `OPENAI_MODEL`. The default in this code is `gpt-6.2-astra`; the chosen model must be enabled for that API project.
+4. Add rate limiting and usage limits before making the endpoint public. The current endpoint is a prototype and does not include user sign-in or per-user quotas.
+5. In GitHub repository Settings → Secrets and variables → Actions, add:
+   - `CLOUDFLARE_API_TOKEN` (secret with permission to deploy Workers)
+   - `CLOUDFLARE_ACCOUNT_ID` (secret)
+6. Open GitHub Actions → Deploy PRO AI API → Run workflow. This deploys the code in this folder.
+7. Copy the deployed Worker URL and append `/chat`.
+8. Replace the placeholder `API_URL` in `app/src/main/assets/index.html` with that full URL and commit the change. The Android workflow will build a new APK.
 
-The OpenAI API may have separate usage charges and account requirements. Do not add billing or create paid services without the account owner's approval. A parent/guardian should handle any account or billing setup where required.
+API usage may have separate charges and account eligibility requirements. A parent/guardian should handle any account, verification, or billing setup. Do not enable paid billing without their approval.
 
 ## API
 POST `/chat` with JSON: `{ "message": "Hello", "history": [] }`.
